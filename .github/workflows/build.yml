@@ -20,6 +20,16 @@ jobs:
           cache: true
       - run: flutter create --project-name ahmedderm --org com.ahmed --platforms android .
       - run: flutter pub get
+      - name: Align JVM targets
+        run: |
+          set -e
+          for f in $(find "$HOME/.pub-cache" -path "*tflite_flutter*/android/build.gradle*"); do
+            echo "patching $f"
+            sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g; s/JavaVersion.VERSION_11/JavaVersion.VERSION_17/g' "$f"
+            sed -i 's/jvmTarget[[:space:]]*=[[:space:]]*"[0-9.]*"/jvmTarget = "17"/g' "$f"
+            sed -i "s/jvmTarget[[:space:]]*=[[:space:]]*'[0-9.]*'/jvmTarget = \"17\"/g" "$f"
+            grep -n "jvmTarget\|Compatibility" "$f" || true
+          done
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
