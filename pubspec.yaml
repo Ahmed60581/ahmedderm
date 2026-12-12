@@ -1,0 +1,19 @@
+name: ahmedderm
+description: AhmedDerm - skin lesion screening. Ahmed Mohamed Abdelrhman Ahmed, ID 224118319.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  image_picker: ^1.2.4
+  tflite_flutter: ^0.12.1
+  image: ^4.13.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/model/skin_cancer.tflite
